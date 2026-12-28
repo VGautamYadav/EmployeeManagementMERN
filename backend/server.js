@@ -13,11 +13,13 @@ const allowedOrigins = [
 ].filter(Boolean);
 
 app.use(cors({
-  origin: (origin, callback) => {
-    // Allow requests without an Origin header (e.g. health checks / Postman).
-    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-    return callback(new Error("CORS: origin not allowed"));
-  }
+  origin: [
+    process.env.FRONTEND_URL,
+    "https://employee-management-mern-bdce-klc7c3m5d-gautamyadav1558-4865.vercel.app"
+  ].filter(Boolean),
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true
 }));
 
 app.use(express.json());
