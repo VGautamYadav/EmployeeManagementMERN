@@ -11,4 +11,4 @@ const employeeSchema = new mongoose.Schema({
   joiningDate: { type: Date, default: Date.now }
 }, { timestamps: true });
 
-module.exports = mongoose.model("Employee", employeeSchema);
+module.exports = mongoose.model("Employee", employeeSchema, "Employees");
